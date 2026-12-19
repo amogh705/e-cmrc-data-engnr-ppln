@@ -177,3 +177,77 @@ ecommerce-data-engineering/
    - Upload code to GitHub.
    - Prepare project documentation.
 
+## Project Implementation Steps
+
+### Step 1: Dataset Collection
+- Downloaded the Olist E-commerce dataset.
+- Collected orders, order items, payments, customers and products CSV files.
+- Organized datasets into the project directory.
+
+### Step 2: Data Cleaning Using Python
+- Loaded CSV files using Pandas.
+- Handled missing and null values.
+- Removed duplicate records.
+- Performed data type conversions.
+- Saved cleaned datasets into the `data/processed/` folder.
+
+### Step 3: MySQL Database Setup
+- Installed and configured MySQL.
+- Created the `ecommerce_db` database.
+- Connected Python to MySQL using SQLAlchemy and PyMySQL.
+
+### Step 4: Load Data into MySQL
+- Loaded cleaned orders data into MySQL.
+- Imported order items and payment datasets.
+- Loaded customers and products datasets.
+- Verified records using SQL queries.
+
+### Step 5: SQL Data Analysis
+- Performed SQL aggregations using `GROUP BY`.
+- Used `COUNT()`, `SUM()` and `ORDER BY`.
+- Analysed monthly orders and order status.
+- Performed INNER JOIN operations across orders, order items and payments using `order_id`.
+
+### Step 6: Data Warehouse Design – Star Schema
+Designed a Star Schema to support analytical reporting.
+
+Created the following tables:
+
+**Dimension Tables:**
+- `dim_customers` – Customer information.
+- `dim_products` – Product information.
+- `dim_date` – Date-related attributes.
+- `dim_payments` – Payment-related attributes.
+
+**Fact Table:**
+- `fact_sales` – Central table containing sales transaction metrics and dimension keys.
+
+### Step 7: Star Schema Implementation
+- Created dimension and fact tables in MySQL Workbench.
+- Implemented primary keys and foreign key relationships.
+- Loaded data into dimension tables.
+- Populated the central fact table by integrating transactional data.
+- Validated table records and relationships using SQL queries.
+
+---
+
+## 4. Technologies Used (Completed Stages)
+
+- **Programming:** Python
+- **Libraries:** Pandas, SQLAlchemy
+- **Database:** MySQL
+- **Tools:** VS Code, MySQL Workbench
+- **Data Modelling:** Star Schema, Fact Tables, Dimension Tables
+- **Query Language:** SQL
+
+---
+
+## 5. Next Implementation Phase
+
+- PySpark Data Processing
+- AWS S3 Integration
+- Apache Airflow Orchestration
+- Power BI Dashboard
+- GitHub Documentation and Deployment
+
+
