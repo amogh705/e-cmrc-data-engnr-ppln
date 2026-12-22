@@ -1,0 +1,42 @@
+Phase 1: One-Time Setup & Checking Your Connection
+
+These commands are only needed when you first link a local folder to GitHub or when you want to verify where your folder is pointing.
+
+git init
+Turns a normal folder on your laptop into a Git repository by creating a hidden .git folder that tracks every change you make.
+git remote add origin <url>
+Saves a shortcut named origin pointing to your GitHub repository URL ([https://github.com/amogh705/e-cmrc-data-engnr-ppln.git](https://github.com/amogh705/e-cmrc-data-engnr-ppln.git)). You got error: remote origin already exists because that shortcut was already saved.
+git remote -v
+Displays the exact GitHub URL linked to your folder for both downloading (fetch) and uploading (push).
+Phase 2: Filtering Out Unnecessary Files
+
+Before uploading, you keep your repository clean and lightweight by skipping heavy or machine-specific folders.
+
+.gitignore
+A plain text file listing files and folders Git should completely ignore—like venv/, __pycache__/, *.csv, and *.parquet. This prevented you from uploading thousands of virtual environment files.
+pip freeze > requirements.txt
+Saves a lightweight list of the exact Python libraries installed inside venv/. Instead of pushing venv/ to GitHub, anyone can install your project's dependencies using requirements.txt.
+Phase 3: The Daily Workflow (Save & Upload)
+
+This is the core cycle you will repeat every time you add or edit code in your project:
+
+Check what changed (git status)
+Shows which files are untracked (red), staged and ready to commit (green), or already clean (nothing to commit, working tree clean).
+Stage the files (git add . or git add <file>)
+Moves your chosen files into a temporary "staging area" (like putting items into a shipping box). Using . stages everything except what's listed in .gitignore.
+Create a snapshot (git commit -m "message")
+Saves a permanent checkpoint of the staged files in your local Git history with a clear note explaining what changed (like a video game save point). If you run git commit without -m, Git opens VS Code's COMMIT_EDITMSG editor so you can type, save (Ctrl + S), and close the tab.
+Upload to GitHub (git push or git push -u origin main)
+Sends your local commits up to the main branch on GitHub. The -u flag links your local main branch to origin/main so that from then on, you only need to type git push.
+Phase 4: Syncing & Verifying
+git ls-files venv/
+Checks whether Git is accidentally tracking any files inside a specific folder (venv/). When it returned nothing, it confirmed venv/ wasn't being tracked.
+git pull origin main --allow-unrelated-histories
+Downloads existing commits from GitHub (like a README.md created on the website) and merges them with your local project so everything stays aligned.
+Quick Cheat Sheet for Next Time
+
+Whenever you finish writing a new PySpark script or editing clean.py, just run these three lines in order:
+
+git add .
+git commit -m "Briefly describe what you added or changed"
+git push
