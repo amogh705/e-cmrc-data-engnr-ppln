@@ -114,32 +114,25 @@ Don't try to learn every technology on day one. Complete each step before moving
 
 Your repository can look like this:
 
-```
-ecommerce-data-engineering/
+```Data Engineering/
 │
 ├── data/
-│   ├── customers.csv
-│   ├── orders.csv
-│   └── products.csv
-│
-├── python/
-│   ├── extract.py
-│   └── clean.py
-│
-├── sql/
-│   ├── create_tables.sql
-│   └── analysis.sql
+│   ├── olist_orders_dataset.csv
+│   │
+│   └── processed/
+│       └── orders_parquet/
+│           ├── part-....parquet
+│           └── _SUCCESS
 │
 ├── pyspark/
-│   └── transformation.py
+│   └── read_data.py
 │
-├── airflow/
-│   └── ecommerce_dag.py
+├── python/
+│   ├── clean.py
+│   ├── load_dimensions.py
+│   └── load_mysql.py
 │
-├── dashboard/
-│
-├── README.md
-└── requirements.txt
+└── venv/
 ```
 
 # **5. Your 30-day learning and project roadmap**
